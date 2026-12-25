@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: murojaat-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python telegram-bot/main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_ID
+        sync: false
