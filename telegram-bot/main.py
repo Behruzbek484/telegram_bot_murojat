@@ -75,9 +75,9 @@ async def run_webhook_mode() -> None:
     secret = _webhook_secret()
     webhook_url = f"{RENDER_EXTERNAL_URL}{WEBHOOK_PATH}"
 
-    async def on_startup(_bot: Bot) -> None:
+    async def on_startup() -> None:
         await setup_bot_commands()
-        await _bot.set_webhook(
+        await bot.set_webhook(
             webhook_url,
             secret_token=secret,
             drop_pending_updates=True,
